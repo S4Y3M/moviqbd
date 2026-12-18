@@ -21,36 +21,66 @@ footer{border-top:1px solid var(--line);padding:28px 6%;color:var(--muted);font-
 </style>
 </head>
 <body>
-<header><a class="logo" href="#">MoviQ<span>BD</span></a><nav><a href="#home">Home</a><a href="#trending">Trending</a><a href="#discover">Discover</a></nav><form class="search" id="searchForm"><input id="searchInput" placeholder="Search movies..." aria-label="Search movies"><button aria-label="Search">⌕</button></form></header>
+<header><a class="logo" href="#">MoviQ<span>BD</span></a><nav><a href="#home">Home</a><a href="#trending">Trending</a><a href="#discover">Movies</a><a href="#series">Series</a><a href="#toprated">Top Rated</a></nav><form class="search" id="searchForm"><input id="searchInput" placeholder="Search movies..." aria-label="Search movies"><button aria-label="Search">⌕</button></form></header>
 <section class="hero" id="home"><div class="hero-content"><div class="eyebrow">Your movie destination</div><h1>Find your next<br>favorite movie.</h1><p>Explore popular movies, discover hidden gems, and keep up with what's trending. Your next movie night starts here.</p><div class="actions"><a class="btn primary" href="#trending">Explore Movies　→</a><a class="btn secondary" href="#discover">Discover More</a></div></div></section>
-<main>
+<main><p id="apiNotice" class="empty" hidden>TMDB API Key not configured yet. Add your v3 API Key in the code to load live movie data.</p>
 <section id="trending"><div class="section-head"><h2>Trending Now</h2><small>Popular picks this week</small></div><div class="grid" id="trendingGrid"></div></section>
-<section id="discover"><div class="section-head"><h2>Discover Movies</h2><small>Find something to watch</small></div><div class="filters" id="filters"><button class="chip active" data-genre="All">All</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Sci-Fi">Sci-Fi</button><button class="chip" data-genre="Adventure">Adventure</button><button class="chip" data-genre="Animation">Animation</button></div><div class="grid" id="discoverGrid"></div></section>
+<section id="discover"><div class="section-head"><h2>Popular Movies</h2><small>Discover your next favourite</small></div><div class="filters" id="filters"><button class="chip active" data-genre="All">All</button><button class="chip" data-genre="Action">Action</button><button class="chip" data-genre="Drama">Drama</button><button class="chip" data-genre="Sci-Fi">Sci-Fi</button><button class="chip" data-genre="Adventure">Adventure</button><button class="chip" data-genre="Animation">Animation</button></div><div class="grid" id="discoverGrid"></div></section>
+<section id="series"><div class="section-head"><h2>Popular TV Series</h2><small>Series worth watching</small></div><div class="grid" id="seriesGrid"></div></section>
+<section id="toprated"><div class="section-head"><h2>Top Rated Movies</h2><small>Audience favourites</small></div><div class="grid" id="topRatedGrid"></div></section>
 </main>
-<footer><span>© 2026 MoviQBD. All rights reserved.</span><span class="credit">Developed By <strong>JUBAYER MAHMUD SAYEM</strong><span class="social-links"><a class="facebook-link" href="https://www.facebook.com/share/19gWsFwTAW/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg></a><a class="facebook-link instagram-link" href="https://www.instagram.com/jubayer_sayem?hvrq=c3dnMGZqeWR6ZzBk" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.5" r="1.2"/></svg></a><a class="facebook-link whatsapp-link" href="https://wa.me/8801890370228" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.3-4.9a8.4 8.4 0 1 1 16.2-3.8ZM12 5.1a6.7 6.7 0 0 0-5.7 10.2l.2.3-.8 2.8 2.9-.8.3.2A6.7 6.7 0 1 0 12 5.1Zm3.7 9.6c-.2-.1-1.3-.7-1.5-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a5.5 5.5 0 0 1-2.7-2.4c-.2-.3.2-.4.7-1.2.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.1.9 2.2a7.7 7.7 0 0 0 3 2.6c1.1.5 1.5.5 2 .4.6-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1Z"/></svg></a></span></span><span>Discover movies. Enjoy the story.</span></footer>
+<footer><span>© 2026 MoviQBD. All rights reserved.</span><span class="credit">Developed By <strong>JUBAYER MAHMUD SAYEM</strong><span class="social-links"><a class="facebook-link" href="https://www.facebook.com/share/19gWsFwTAW/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8.2h2.8l.4-3.2h-3.2V7.5c0-.9.3-1.6 1.6-1.6h1.7V3.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.3H7.3v3.2h2.8V21h3.4z"/></svg></a><a class="facebook-link instagram-link" href="https://www.instagram.com/jubayer_sayem?hvrq=c3dnMGZqeWR6ZzBk" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="3.2" width="17.6" height="17.6" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.7" cy="6.5" r="1.2"/></svg></a><a class="facebook-link whatsapp-link" href="https://wa.me/8801890370228" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.8a8.4 8.4 0 0 1-12.4 7.4L3 20.5l1.3-4.9a8.4 8.4 0 1 1 16.2-3.8ZM12 5.1a6.7 6.7 0 0 0-5.7 10.2l.2.3-.8 2.8 2.9-.8.3.2A6.7 6.7 0 1 0 12 5.1Zm3.7 9.6c-.2-.1-1.3-.7-1.5-.8s-.4-.1-.5.1-.6.8-.8.9-.3.2-.5.1a5.5 5.5 0 0 1-2.7-2.4c-.2-.3.2-.4.7-1.2.1-.2 0-.3 0-.4l-.7-1.6c-.2-.4-.4-.4-.5-.4h-.5c-.2 0-.4.1-.6.3s-.8.8-.8 1.9.8 2.1.9 2.2a7.7 7.7 0 0 0 3 2.6c1.1.5 1.5.5 2 .4.6-.1 1.3-.5 1.5-1 .2-.5.2-.9.1-1Z"/></svg></a></span></span><span>Movie data & images: TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.</span></footer>
 <div class="modal" id="modal" role="dialog" aria-modal="true"><div class="dialog"><button class="close" id="closeModal" aria-label="Close">×</button><img id="modalPoster" alt=""><div class="details"><div class="eyebrow">Movie details</div><h2 id="modalTitle"></h2><div class="detail-meta" id="modalMeta"></div><p id="modalOverview"></p><a class="btn primary" id="trailerLink" target="_blank" rel="noopener">Find Official Trailer ↗</a></div></div></div>
 <script>
-const movies=[
-{id:1,title:"Dune: Part Two",year:2024,genre:"Sci-Fi",rating:"8.5",poster:"https://image.tmdb.org/t/p/w500/1pdfLvkbY9ohJlCjQH2CZjjYVvJ.jpg",overview:"Paul Atreides unites with Chani and the Fremen while seeking revenge against the conspirators who destroyed his family."},
-{id:2,title:"Oppenheimer",year:2023,genre:"Drama",rating:"8.3",poster:"https://image.tmdb.org/t/p/w500/ptpr0kGAckfQkJeJfM1fK7qCL0.jpg",overview:"The story of J. Robert Oppenheimer and his role in the development of the atomic bomb."},
-{id:3,title:"Spider-Man: Across the Spider-Verse",year:2023,genre:"Animation",rating:"8.6",poster:"https://image.tmdb.org/t/p/w500/8Vt6mWEReuy4Of61Lnj5XjImOM.jpg",overview:"Miles Morales catapults across the multiverse, where he encounters a team of Spider-People."},
-{id:4,title:"The Batman",year:2022,genre:"Action",rating:"7.8",poster:"https://image.tmdb.org/t/p/w500/74xTEgt7R36Fpooo50r9T25onhq.jpg",overview:"Batman ventures into Gotham City's underworld when a sadistic killer leaves behind a trail of cryptic clues."},
-{id:5,title:"Top Gun: Maverick",year:2022,genre:"Action",rating:"8.2",poster:"https://image.tmdb.org/t/p/w500/62HCnUTziyWcpDaBO2i1DX17ljH.jpg",overview:"After more than thirty years, Maverick is still pushing the envelope as a top naval aviator."},
-{id:6,title:"Interstellar",year:2014,genre:"Sci-Fi",rating:"8.7",poster:"https://image.tmdb.org/t/p/w500/gEU2QniE6E77NI6lCU6Mctx7ZfI.jpg",overview:"A team of explorers travels beyond this galaxy to discover whether mankind has a future among the stars."},
-{id:7,title:"John Wick: Chapter 4",year:2023,genre:"Action",rating:"7.7",poster:"https://image.tmdb.org/t/p/w500/vZloFAK7NmvMGKE7VkF5UauptaP.jpg",overview:"John Wick uncovers a path to defeating the High Table, but must face a new enemy."},
-{id:8,title:"The Super Mario Bros. Movie",year:2023,genre:"Adventure",rating:"7.0",poster:"https://image.tmdb.org/t/p/w500/qNBAXBIQlnOThrVvA6mA2B5ggV6.jpg",overview:"A plumber named Mario travels through an underground labyrinth with his brother Luigi."},
-{id:9,title:"Avatar: The Way of Water",year:2022,genre:"Adventure",rating:"7.6",poster:"https://image.tmdb.org/t/p/w500/t6HIqrRAclMCA60NsSmeqe9RmNV.jpg",overview:"Jake Sully lives with his newfound family on Pandora and must protect them from a familiar threat."},
-{id:10,title:"The Shawshank Redemption",year:1994,genre:"Drama",rating:"9.3",poster:"https://image.tmdb.org/t/p/w500/q6y0Go1tsGEsmtFryDOJo3dEmqu.jpg",overview:"Two imprisoned men bond over years, finding solace and eventual redemption through acts of common decency."},
-{id:11,title:"Everything Everywhere All at Once",year:2022,genre:"Sci-Fi",rating:"7.8",poster:"https://image.tmdb.org/t/p/w500/w3LxiVYdWW4T5V8iF7qB9p9a2p.jpg",overview:"An exhausted woman is swept into an adventure where she alone can save existence."},
-{id:12,title:"How to Train Your Dragon",year:2010,genre:"Animation",rating:"8.1",poster:"https://image.tmdb.org/t/p/w500/ygGmAO60t8GyqUo9xYeYxSZAR3b.jpg",overview:"A young Viking befriends a dragon, changing the way his people see the creatures."}
-];
-const trendingIds=[1,2,3,4,5,6];let activeGenre="All",query="";
-function card(m){return '<article class="movie" data-id="'+m.id+'"><div class="poster"><img loading="lazy" src="'+m.poster+'" alt="'+m.title+' poster" onerror="this.style.opacity=.25"><span class="rating">★ '+m.rating+'</span></div><h3>'+m.title+'</h3><div class="meta">'+m.year+' · '+m.genre+'</div></article>'}
-function render(){const filtered=movies.filter(m=>(activeGenre==="All"||m.genre===activeGenre)&&m.title.toLowerCase().includes(query));document.getElementById("trendingGrid").innerHTML=movies.filter(m=>trendingIds.includes(m.id)&&m.title.toLowerCase().includes(query)).map(card).join("")||'<div class="empty">No movies found.</div>';document.getElementById("discoverGrid").innerHTML=filtered.map(card).join("")||'<div class="empty">No movies found. Try another search or genre.</div>'}
-document.addEventListener("click",e=>{const item=e.target.closest(".movie");if(item){const m=movies.find(x=>x.id===Number(item.dataset.id));document.getElementById("modalPoster").src=m.poster;document.getElementById("modalPoster").alt=m.title;document.getElementById("modalTitle").textContent=m.title;document.getElementById("modalMeta").textContent=m.year+" · "+m.genre+" · ★ "+m.rating;document.getElementById("modalOverview").textContent=m.overview;document.getElementById("trailerLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(m.title+" official trailer");document.getElementById("modal").classList.add("show")}});
-document.getElementById("closeModal").onclick=()=>document.getElementById("modal").classList.remove("show");document.getElementById("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show")};
-document.getElementById("searchForm").onsubmit=e=>{e.preventDefault();query=document.getElementById("searchInput").value.trim().toLowerCase();render();document.getElementById("discover").scrollIntoView({behavior:"smooth"})};
-document.getElementById("filters").onclick=e=>{const b=e.target.closest("button[data-genre]");if(!b)return;activeGenre=b.dataset.genre;document.querySelectorAll(".chip").forEach(x=>x.classList.toggle("active",x===b));render()};
-render();
+const TMDB_API_KEY = "PASTE_TMDB_API_KEY_HERE";
+const API="https://api.themoviedb.org/3", IMG="https://image.tmdb.org/t/p/w500";
+const $=id=>document.getElementById(id);
+let itemsByKey={};
+function normalise(m,type="movie"){
+ const title=m.title||m.name||"Untitled", date=m.release_date||m.first_air_date||"";
+ return {id:m.id,type,title,year:date.slice(0,4)||"—",genre:type==="tv"?"TV Series":"Movie",rating:Number(m.vote_average||0).toFixed(1),poster:m.poster_path?IMG+m.poster_path:"",overview:m.overview||"No overview available."};
+}
+function card(m){
+ itemsByKey[m.type+":"+m.id]=m;
+ const poster=m.poster||"https://placehold.co/500x750/17171d/ffffff?text=No+Poster";
+ return '<article class="movie" data-id="'+m.id+'" data-type="'+m.type+'"><div class="poster"><img loading="lazy" src="'+poster+'" alt="Poster"><span class="rating">★ '+m.rating+'</span></div><h3>'+m.title+'</h3><div class="meta">'+m.year+' · '+m.genre+'</div></article>';
+}
+function show(id,arr){$(id).innerHTML=arr.length?arr.map(card).join(""):'<div class="empty">No titles found.</div>';}
+async function api(path,params={}){
+ const u=new URL(API+path);u.searchParams.set("api_key",TMDB_API_KEY);u.searchParams.set("language","en-US");
+ Object.entries(params).forEach(([k,v])=>u.searchParams.set(k,v));
+ const r=await fetch(u);if(!r.ok)throw new Error("TMDB "+r.status);return r.json();
+}
+async function loadHome(){
+ if(!TMDB_API_KEY||TMDB_API_KEY.includes("PASTE_")){$("apiNotice").hidden=false;return;}
+ try{
+  const [a,b,c,d]=await Promise.all([api("/trending/movie/week"),api("/movie/popular"),api("/tv/popular"),api("/movie/top_rated")]);
+  show("trendingGrid",(a.results||[]).slice(0,12).map(x=>normalise(x)));
+  show("discoverGrid",(b.results||[]).slice(0,18).map(x=>normalise(x)));
+  show("seriesGrid",(c.results||[]).slice(0,12).map(x=>normalise(x,"tv")));
+  show("topRatedGrid",(d.results||[]).slice(0,12).map(x=>normalise(x)));
+ }catch(e){$("apiNotice").hidden=false;$("apiNotice").textContent="TMDB could not load. Please check your API key.";}
+}
+async function search(q){
+ if(!TMDB_API_KEY||TMDB_API_KEY.includes("PASTE_")){$("apiNotice").hidden=false;return;}
+ try{const r=await api("/search/multi",{query:q,include_adult:"false"});show("discoverGrid",(r.results||[]).filter(x=>["movie","tv"].includes(x.media_type)).map(x=>normalise(x,x.media_type)));$("discover").scrollIntoView({behavior:"smooth"});}
+ catch(e){$("apiNotice").hidden=false;$("apiNotice").textContent="Search failed. Check your API key.";}
+}
+function open(m){
+ $("modalPoster").src=m.poster||"";$("modalPoster").alt=m.title;$("modalTitle").textContent=m.title;
+ $("modalMeta").textContent=m.year+" · "+m.genre+" · ★ "+m.rating;$("modalOverview").textContent=m.overview;
+ $("trailerLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(m.title+" official trailer");
+ $("modal").classList.add("show");
+}
+document.addEventListener("click",async e=>{
+ const el=e.target.closest(".movie");if(!el)return;
+ const type=el.dataset.type||"movie",id=el.dataset.id,key=type+":"+id;
+ if(itemsByKey[key])open(itemsByKey[key]);
+ else try{const raw=await api("/"+(type==="tv"?"tv":"movie")+"/"+id);open(normalise(raw,type));}catch(err){}
+});
+$("closeModal").onclick=()=>$("modal").classList.remove("show");
+$("modal").onclick=e=>{if(e.target.id==="modal")e.currentTarget.classList.remove("show");};
+$("searchForm").onsubmit=e=>{e.preventDefault();const q=$("searchInput").value.trim();if(q)search(q);};
+loadHome();
 </script>
 </body></html>
