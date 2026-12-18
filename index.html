@@ -79,7 +79,7 @@ function open(m){
  $("modalPoster").src=m.poster||"";$("modalPoster").alt=m.title;$("modalTitle").textContent=m.title;
  $("modalMeta").textContent=m.year+" · "+m.genre+" · ★ "+m.rating;$("modalOverview").textContent=m.overview;
  $("trailerLink").href="https://www.youtube.com/results?search_query="+encodeURIComponent(m.title+" official trailer");
- const mlbd=m.title.toLowerCase().includes("avengers")&&m.title.toLowerCase().includes("doomsday")?"https://fpsw72.movielinkbd.cx/movie/mKs_rz6f3efdjsbba42bnmelw65kky":"https://fpsw72.movielinkbd.cx/";
+ const mlbd="https://fpsw72.movielinkbd.cx/search?q="+encodeURIComponent(m.title);
  $("movieLinkBD").href=mlbd;
  $("providerList").textContent="Checking legal streaming options…";
  $("modal").classList.add("show");
