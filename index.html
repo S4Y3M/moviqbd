@@ -62,7 +62,7 @@ async function loadHome(){
  }catch(e){$("apiNotice").hidden=false;$("apiNotice").textContent="TMDB could not load. Please check your API key.";}
 }
 async function search(q){
- if(!TMDB_API_KEY||TMDB_API_KEY.includes("PASTE_")){$("apiNotice").hidden=false;return;}
+ if(!TMDB_API_KEY||TMDB_API_KEY.includes("6f4195d7d4baa1564f604b84a2e7d76f")){$("apiNotice").hidden=false;return;}
  try{const r=await api("/search/multi",{query:q,include_adult:"false"});show("discoverGrid",(r.results||[]).filter(x=>["movie","tv"].includes(x.media_type)).map(x=>normalise(x,x.media_type)));$("discover").scrollIntoView({behavior:"smooth"});}
  catch(e){$("apiNotice").hidden=false;$("apiNotice").textContent="Search failed. Check your API key.";}
 }
