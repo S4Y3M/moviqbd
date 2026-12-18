@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: moviqbd-api
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: 20
+      - key: MOVIELINKBD_BASE_URL
+        value: https://fpsw72.movielinkbd.cx/
