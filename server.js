@@ -21,7 +21,7 @@ function stripTags(value = "") {
     .replace(/\s+/g, " ").trim();
 }
 function attr(tag, name) {
-  const re = new RegExp(name + "\\\\s*=\\\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\\\s>]+))", "i");
+  const re = new RegExp(name + "\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))", "i");
   const m = tag.match(re);
   return decodeEntities(m ? (m[1] || m[2] || m[3] || "") : "");
 }
